@@ -11,6 +11,13 @@ describe("decodeImageUrl", () => {
   test("returns null for garbage input that does not decode to a URL", () => {
     expect(decodeImageUrl("/path/not-base64-!!!")).toBeNull();
   });
+
+  test("strips a file extension and query string before decoding (real jordanshop.de CDN format)", () => {
+    const original = "https://media.jordanshop.de/original/1219177-8FXC-prod.JPG";
+    const encoded = Buffer.from(original).toString("base64url");
+    const rawSrc = `https://images.intellishop.cloud/6885739ce4e55cb2/rM7lQ229KxRYmEEoZTByqE-XYCmbmXuD4FsAnn818pQ/rs:fit:770:700:true:true/bg:ffffff/${encoded}.webp?v=1765010997`;
+    expect(decodeImageUrl(rawSrc)).toBe(original);
+  });
 });
 
 describe("resolveImage", () => {
