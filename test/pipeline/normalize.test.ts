@@ -70,4 +70,11 @@ describe("normalizeProductLine", () => {
     expect(result.packagePrice).toBeNull();
     expect(result.pricePerSqm).toBeCloseTo(34.95, 5);
   });
+
+  test("prices with German thousands separators parse correctly", () => {
+    const raw = buildRawOdenseFixture();
+    raw.priceText = "1.299,00 €/m²";
+    const result = normalizeProductLine(raw, "klick-vinyl");
+    expect(result.pricePerSqm).toBeCloseTo(1299.0, 5);
+  });
 });

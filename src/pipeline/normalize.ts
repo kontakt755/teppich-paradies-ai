@@ -4,7 +4,8 @@ import { resolveImage } from "../rules/images";
 import { calculatePackagePrice } from "../rules/pricing";
 
 function parseGermanNumber(text: string): number | null {
-  const match = text.replace(",", ".").match(/-?\d+(\.\d+)?/);
+  const cleaned = text.replace(/\./g, "").replace(",", ".");
+  const match = cleaned.match(/-?\d+(\.\d+)?/);
   return match ? Number.parseFloat(match[0]) : null;
 }
 
