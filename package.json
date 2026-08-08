@@ -1,0 +1,24 @@
+{
+  "name": "teppich-paradies-ai",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "jordanshop:login-setup": "tsx src/suppliers/jordanshop/login-setup.ts",
+    "pipeline:run": "tsx src/pipeline/run.ts"
+  },
+  "dependencies": {
+    "playwright": "^1.47.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.5.0",
+    "tsx": "^4.16.0",
+    "vitest": "^2.0.0",
+    "@types/node": "^20.14.0"
+  }
+}
