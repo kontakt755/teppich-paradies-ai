@@ -1,0 +1,14 @@
+{
+  "baseUrl": "https://www.jordanshop.de",
+  "locale": "de-DE",
+  "minDelayMsBetweenRequests": 3000,
+  "selectors": {
+    "variantSelect": ".product-variant-selection-container.is-product-variant select",
+    "price": ".app-prices:has-text(\"empf. brutto VK\")",
+    "mainImage": "main img",
+    "attributeRow": ".is-flex-table__row",
+    "attributeLabel": ".product-attribute-name",
+    "attributeValue": ".word-break-child-link",
+    "loginIndicator": "a:has-text(\"Anmelden\")"
+  }
+}
