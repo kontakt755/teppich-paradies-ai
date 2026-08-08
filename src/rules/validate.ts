@@ -1,4 +1,4 @@
-import type { ProductLineCore } from "../schema/product-line";
+import type { ProductLineCore } from "../schema/product-line.js";
 
 export interface ValidationResult {
   missingFields: string[];

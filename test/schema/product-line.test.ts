@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { ValidatedProductLineSchema } from "../../src/schema/product-line";
+import { ValidatedProductLineSchema } from "../../src/schema/product-line.js";
 
 function buildValidLine() {
   return {

@@ -1,7 +1,7 @@
-import type { RawProductLine } from "../suppliers/types";
-import type { ProductLineCore, ProductType } from "../schema/product-line";
-import { resolveImage } from "../rules/images";
-import { calculatePackagePrice } from "../rules/pricing";
+import type { RawProductLine, RawProductVariant } from "../suppliers/types.js";
+import type { ProductLineCore, ProductType } from "../schema/product-line.js";
+import { resolveImage } from "../rules/images.js";
+import { calculatePackagePrice } from "../rules/pricing.js";
 
 function parseGermanNumber(text: string): number | null {
   const cleaned = text.replace(/\./g, "").replace(",", ".");
@@ -27,9 +27,11 @@ function parsePackaging(text: string | undefined): {
   if (!text) return { qmProPaket: null, stueckProPalette: null };
   const qmMatch = text.match(/([\d,.]+)\s*m²\s*\/\s*Paket/i);
   const stueckMatch = text.match(/(\d+)\s*Stück\s*\/\s*Palette/i);
+  const qmValue = qmMatch?.[1];
+  const stueckValue = stueckMatch?.[1];
   return {
-    qmProPaket: qmMatch ? parseGermanNumber(qmMatch[1]) : null,
-    stueckProPalette: stueckMatch ? Number.parseInt(stueckMatch[1], 10) : null,
+    qmProPaket: qmValue ? parseGermanNumber(qmValue) : null,
+    stueckProPalette: stueckValue ? Number.parseInt(stueckValue, 10) : null,
   };
 }
 
@@ -51,7 +53,7 @@ export function normalizeProductLine(
   const pricePerSqm = raw.priceText ? parseGermanNumber(raw.priceText) : null;
   const packagePrice = calculatePackagePrice(pricePerSqm, packaging.qmProPaket);
 
-  const variants = raw.variants.map((variant) => {
+  const variants = raw.variants.map((variant: RawProductVariant) => {
     const { imageUrl, imageStatus } = resolveImage(variant.imageSrcRaw);
     return {
       code: variant.code,

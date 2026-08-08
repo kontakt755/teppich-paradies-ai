@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { mapLabelsToCanonicalKeys, parseLabelValuePairs } from "../../../src/suppliers/jordanshop/fields";
+import { mapLabelsToCanonicalKeys, parseLabelValuePairs } from "../../../src/suppliers/jordanshop/fields.js";
 
 const ODENSE_PANEL_TEXT = [
   "Stärke (mm): 5 mm",

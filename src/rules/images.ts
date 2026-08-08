@@ -3,12 +3,12 @@ export type ImageStatus = "ok" | "missing" | "placeholder";
 const PLACEHOLDER_MARKERS = ["default-image", "gallery_preview"];
 
 export function decodeImageUrl(rawSrc: string): string | null {
-  let segment = rawSrc.split("/").pop();
-  if (!segment) return null;
+  const lastSegment = rawSrc.split("/").pop();
+  if (!lastSegment) return null;
   // Strip query string (everything from ? onward)
-  segment = segment.split("?")[0];
+  const withoutQuery = lastSegment.split("?")[0] ?? lastSegment;
   // Strip file extension (e.g. .webp, .jpg)
-  segment = segment.replace(/\.\w+$/, "");
+  const segment = withoutQuery.replace(/\.\w+$/, "");
   try {
     const padded = segment + "=".repeat((4 - (segment.length % 4)) % 4);
     const decoded = Buffer.from(padded, "base64url").toString("utf-8");

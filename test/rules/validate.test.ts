@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
-import { validateProductLine } from "../../src/rules/validate";
-import type { ProductLineCore } from "../../src/schema/product-line";
+import { validateProductLine } from "../../src/rules/validate.js";
+import type { ProductLineCore } from "../../src/schema/product-line.js";
 
 function buildLine(overrides: Partial<ProductLineCore> = {}): ProductLineCore {
   return {
@@ -57,7 +57,6 @@ describe("validateProductLine", () => {
 
   test("zero variants blocks validity", () => {
     const line = buildLine();
-    // @ts-expect-error - intentionally testing the zero-variant edge case
     line.variants = [];
     const result = validateProductLine(line);
     expect(result.blockers).toContain("keine Varianten gefunden");
@@ -66,18 +65,22 @@ describe("validateProductLine", () => {
 
   test("duplicate supplierProductId across variants blocks validity (known parent-ID bug)", () => {
     const line = buildLine();
-    line.variants = [...line.variants, { ...line.variants[0], code: "813" }];
+    const [firstVariant] = line.variants;
+    if (!firstVariant) throw new Error("fixture must include a variant");
+    line.variants = [...line.variants, { ...firstVariant, code: "813" }];
     const result = validateProductLine(line);
     expect(result.isValid).toBe(false);
-    expect(result.blockers.some((b) => b.includes("450161"))).toBe(true);
+    expect(result.blockers.some((b: string) => b.includes("450161"))).toBe(true);
   });
 
   test("a placeholder image produces a warning, not a blocker", () => {
     const line = buildLine();
-    line.variants[0].imageStatus = "placeholder";
-    line.variants[0].imageUrl = null;
+    const [variant] = line.variants;
+    if (!variant) throw new Error("fixture must include a variant");
+    variant.imageStatus = "placeholder";
+    variant.imageUrl = null;
     const result = validateProductLine(line);
-    expect(result.warnings.some((w) => w.includes("812"))).toBe(true);
+    expect(result.warnings.some((w: string) => w.includes("812"))).toBe(true);
     expect(result.isValid).toBe(true);
   });
 
@@ -86,7 +89,7 @@ describe("validateProductLine", () => {
     line.packaging.qmProPaket = null;
     line.packagePrice = null;
     const result = validateProductLine(line);
-    expect(result.warnings.some((w) => w.includes("Paket-m"))).toBe(true);
+    expect(result.warnings.some((w: string) => w.includes("Paket-m"))).toBe(true);
     expect(result.isValid).toBe(true);
   });
 });

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { calculatePackagePrice } from "../../src/rules/pricing";
+import { calculatePackagePrice } from "../../src/rules/pricing.js";
 
 describe("calculatePackagePrice", () => {
   test("DESIGN 340 Click / Odense: 39,95 x 1,77 = 70,71", () => {

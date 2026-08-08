@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import type { RawProductLine, SupplierAdapter } from "../../src/suppliers/types";
+import type { RawProductLine, SupplierAdapter } from "../../src/suppliers/types.js";
 
 class FakeAdapter implements SupplierAdapter {
   async fetchProductLine(
@@ -36,6 +36,7 @@ describe("SupplierAdapter interface", () => {
     });
     expect(result.lineId).toBe("test-line");
     expect(result.variants).toHaveLength(1);
-    expect(result.variants[0].supplierProductId).toBe("450161");
+    const [variant] = result.variants;
+    expect(variant?.supplierProductId).toBe("450161");
   });
 });

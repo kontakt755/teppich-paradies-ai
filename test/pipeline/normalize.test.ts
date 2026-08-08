@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
-import { normalizeProductLine } from "../../src/pipeline/normalize";
-import type { RawProductLine } from "../../src/suppliers/types";
+import { normalizeProductLine } from "../../src/pipeline/normalize.js";
+import type { RawProductLine } from "../../src/suppliers/types.js";
 
 function buildRawOdenseFixture(): RawProductLine {
   const originalImage = "https://media.jordanshop.de/original/450161-8FXC-prod.JPG";
@@ -48,10 +48,11 @@ describe("normalizeProductLine", () => {
     expect(result.packaging.stueckProPalette).toBe(60);
     expect(result.pricePerSqm).toBeCloseTo(39.95, 5);
     expect(result.packagePrice).toBeCloseTo(70.71, 2);
-    expect(result.variants[0].imageUrl).toBe(
+    const [variant] = result.variants;
+    expect(variant?.imageUrl).toBe(
       "https://media.jordanshop.de/original/450161-8FXC-prod.JPG"
     );
-    expect(result.variants[0].imageStatus).toBe("ok");
+    expect(variant?.imageStatus).toBe("ok");
   });
 
   test("missing raw technical fields normalize to null, not guesses", () => {

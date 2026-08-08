@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { decodeImageUrl, resolveImage } from "../../src/rules/images";
+import { decodeImageUrl, resolveImage } from "../../src/rules/images.js";
 
 describe("decodeImageUrl", () => {
   test("round-trips a base64url-encoded original image URL", () => {
