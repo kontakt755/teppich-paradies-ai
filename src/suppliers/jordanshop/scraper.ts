@@ -37,70 +37,74 @@ export class JordanshopScraper implements SupplierAdapter {
     meta: { lineId: string; articleNumberPrefix: string }
   ): Promise<RawProductLine> {
     const context = await loadSessionContext();
-    const page = await context.newPage();
-    await page.goto(lineUrl);
-    await this.assertLoggedIn(page);
-
-    const optionValues = await page
-      .locator(`${jordanshopConfig.selectors.variantSelect} option`)
-      .evaluateAll((options) =>
-        options
-          .map((option) => {
-            const opt = option as HTMLOptionElement;
-            return { value: opt.value, label: opt.textContent?.trim() ?? "" };
-          })
-          .filter((option) => option.value !== "")
-      );
-
-    const variants: RawProductVariant[] = [];
-    let technicalDataRaw: Record<string, string> = {};
-    let priceText: string | null = null;
-
-    for (const option of optionValues) {
-      const pageUrl = option.value;
-      await page.goto(pageUrl);
-      await delay(jordanshopConfig.minDelayMsBetweenRequests);
+    try {
+      const page = await context.newPage();
+      await page.goto(lineUrl);
       await this.assertLoggedIn(page);
 
-      const labelValues = await this.extractAttributeLabelValues(page);
+      const optionValues = await page
+        .locator(`${jordanshopConfig.selectors.variantSelect} option`)
+        .evaluateAll((options) =>
+          options
+            .map((option) => {
+              const opt = option as HTMLOptionElement;
+              return { value: opt.value, label: opt.textContent?.trim() ?? "" };
+            })
+            .filter((option) => option.value !== "")
+        );
 
-      if (Object.keys(technicalDataRaw).length === 0) {
-        technicalDataRaw = this.buildTechnicalDataRaw(labelValues);
-      }
+      const variants: RawProductVariant[] = [];
+      let technicalDataRaw: Record<string, string> = {};
+      let priceText: string | null = null;
 
-      if (!priceText) {
-        const priceLocator = page.locator(jordanshopConfig.selectors.price);
-        if ((await priceLocator.count()) > 0) {
-          priceText = await priceLocator.first().textContent();
+      for (const option of optionValues) {
+        const pageUrl = option.value;
+        await page.goto(pageUrl);
+        await delay(jordanshopConfig.minDelayMsBetweenRequests);
+        await this.assertLoggedIn(page);
+
+        const labelValues = await this.extractAttributeLabelValues(page);
+
+        if (Object.keys(technicalDataRaw).length === 0) {
+          technicalDataRaw = this.buildTechnicalDataRaw(labelValues);
         }
+
+        if (!priceText) {
+          const priceLocator = page.locator(jordanshopConfig.selectors.price);
+          if ((await priceLocator.count()) > 0) {
+            priceText = await priceLocator.first().textContent();
+          }
+        }
+
+        const imageSrcRaw = await page
+          .locator(jordanshopConfig.selectors.mainImage)
+          .first()
+          .getAttribute("src");
+
+        variants.push({
+          code: this.extractColorCode(option.label),
+          supplierProductId: this.extractProductId(pageUrl),
+          supplierColorName: option.label,
+          pageUrl,
+          imageSrcRaw,
+        });
       }
 
-      const imageSrcRaw = await page
-        .locator(jordanshopConfig.selectors.mainImage)
-        .first()
-        .getAttribute("src");
-
-      variants.push({
-        code: this.extractColorCode(option.label),
-        supplierProductId: this.extractProductId(pageUrl),
-        supplierColorName: option.label,
-        pageUrl,
-        imageSrcRaw,
-      });
+      return {
+        lineId: meta.lineId,
+        supplier: "jordanshop",
+        sourceUrl: lineUrl,
+        articleNumberPrefix: meta.articleNumberPrefix,
+        priceText,
+        technicalDataRaw,
+        variants,
+        scrapedAt: new Date().toISOString(),
+      };
+    } finally {
+      const browser = context.browser();
+      await context.close();
+      await browser?.close();
     }
-
-    await context.close();
-
-    return {
-      lineId: meta.lineId,
-      supplier: "jordanshop",
-      sourceUrl: lineUrl,
-      articleNumberPrefix: meta.articleNumberPrefix,
-      priceText,
-      technicalDataRaw,
-      variants,
-      scrapedAt: new Date().toISOString(),
-    };
   }
 
   private async extractAttributeLabelValues(page: Page): Promise<Record<string, string>> {
