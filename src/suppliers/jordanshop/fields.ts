@@ -1,5 +1,5 @@
 export const TECHNICAL_FIELD_LABELS: Record<string, string> = {
-  gesamtstaerke: "Gesamtstärke",
+  gesamtstaerke: "Stärke (mm)",
   nutzschicht: "Nutzschicht",
   material: "Material",
   brandverhalten: "Brandverhalten",

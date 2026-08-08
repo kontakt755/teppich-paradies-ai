@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 import { mapLabelsToCanonicalKeys, parseLabelValuePairs } from "../../../src/suppliers/jordanshop/fields";
 
 const ODENSE_PANEL_TEXT = [
-  "Gesamtstärke: 5 mm",
+  "Stärke (mm): 5 mm",
   "Nutzschicht: 0,40 mm",
   "Gewicht: 9 kg/m²",
   "Material: PVC",
@@ -17,7 +17,7 @@ const ODENSE_PANEL_TEXT = [
 describe("parseLabelValuePairs", () => {
   test("splits 'Label: Wert' lines into a lookup object", () => {
     const result = parseLabelValuePairs(ODENSE_PANEL_TEXT);
-    expect(result["Gesamtstärke"]).toBe("5 mm");
+    expect(result["Stärke (mm)"]).toBe("5 mm");
     expect(result["Fußbodenheizung"]).toBe("Ja, Warmwasser");
   });
 
