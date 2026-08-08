@@ -16,9 +16,8 @@ function parseMm(text: string | undefined): number | null {
 function parseYesNo(text: string | undefined): "ja" | "nein" | null {
   if (!text) return null;
   const lower = text.trim().toLowerCase();
-  if (lower.startsWith("ja")) return "ja";
   if (lower.startsWith("nein")) return "nein";
-  return null;
+  return "ja"; // Any other non-empty value (e.g., "Warmwasser", "Ja", "Ja, Warmwasser") is treated as "ja"
 }
 
 function parsePackaging(text: string | undefined): {

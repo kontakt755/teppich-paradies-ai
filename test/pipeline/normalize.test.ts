@@ -77,4 +77,11 @@ describe("normalizeProductLine", () => {
     const result = normalizeProductLine(raw, "klick-vinyl");
     expect(result.pricePerSqm).toBeCloseTo(1299.0, 5);
   });
+
+  test("fussbodenheizung value that is just a heating type name (e.g. 'Warmwasser') normalizes to 'ja'", () => {
+    const raw = buildRawOdenseFixture();
+    raw.technicalDataRaw.fussbodenheizung = "Warmwasser";
+    const result = normalizeProductLine(raw, "klick-vinyl");
+    expect(result.technicalData.fussbodenheizung).toBe("ja");
+  });
 });
