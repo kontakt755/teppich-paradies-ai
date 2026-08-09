@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.auth/
+data/raw/jordanshop/*.json
+!data/raw/jordanshop/.gitkeep
+.env

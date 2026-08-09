@@ -1,0 +1,185 @@
+{
+  "lineId": "design-340-click",
+  "supplier": "jordanshop",
+  "sourceUrl": "https://www.jordanshop.de/de-DE/product/645682",
+  "articleNumberPrefix": "LVTDESC4",
+  "productType": "klick-vinyl",
+  "technicalData": {
+    "gesamtstaerkeMm": 5,
+    "nutzschichtMm": 0.4,
+    "material": "PVC",
+    "nutzungsklasse": "32",
+    "brandverhalten": "Bfl-s1",
+    "fussbodenheizung": "ja",
+    "raumeignung": "Wohnraum, Gewerbe"
+  },
+  "packaging": {
+    "qmProPaket": null,
+    "stueckProPalette": null
+  },
+  "pricePerSqm": 39.95,
+  "packagePrice": null,
+  "variants": [
+    {
+      "code": "885",
+      "supplierProductId": "449366",
+      "supplierColorName": "885 ClassicConcr*30,31x60,72cm",
+      "imageUrl": "https://media.jordanshop.de/original/1219177-8FXC-prod.JPG",
+      "imageStatus": "ok"
+    },
+    {
+      "code": "884",
+      "supplierProductId": "449380",
+      "supplierColorName": "884 MountainSlat*30,31x60,72cm",
+      "imageUrl": "https://media.jordanshop.de/original/1219179-8FXC-prod.JPG",
+      "imageStatus": "ok"
+    },
+    {
+      "code": "882",
+      "supplierProductId": "449396",
+      "supplierColorName": "882 AmberedEleg*17,81x124,46cm",
+      "imageUrl": "https://media.jordanshop.de/original/1219181-8FXC-prod.JPG",
+      "imageStatus": "ok"
+    },
+    {
+      "code": "880",
+      "supplierProductId": "449410",
+      "supplierColorName": "880 MellowOak*17,81x124,46cm",
+      "imageUrl": "https://media.jordanshop.de/original/1219183-8FXC-prod.JPG",
+      "imageStatus": "ok"
+    },
+    {
+      "code": "876",
+      "supplierProductId": "449429",
+      "supplierColorName": "876 TawnyOak*17,81x124,46cm",
+      "imageUrl": "https://media.jordanshop.de/original/1219185-8FXC-prod.JPG",
+      "imageStatus": "ok"
+    },
+    {
+      "code": "874",
+      "supplierProductId": "449454",
+      "supplierColorName": "874 PearlizedOa*17,81x124,46cm",
+      "imageUrl": "https://media.jordanshop.de/original/1219187-8FXC-prod.JPG",
+      "imageStatus": "ok"
+    },
+    {
+      "code": "871",
+      "supplierProductId": "449469",
+      "supplierColorName": "871 ChaletOakWh*17,81x124,46cm",
+      "imageUrl": "https://media.jordanshop.de/original/1219189-8FXC-prod.JPG",
+      "imageStatus": "ok"
+    },
+    {
+      "code": "870",
+      "supplierProductId": "449488",
+      "supplierColorName": "870 ChaletOakBl*17,81x124,46cm",
+      "imageUrl": "https://media.jordanshop.de/original/1219191-8FXC-prod.JPG",
+      "imageStatus": "ok"
+    },
+    {
+      "code": "867",
+      "supplierProductId": "449528",
+      "supplierColorName": "867 LightWashSto*30,31x60,72cm",
+      "imageUrl": "https://media.jordanshop.de/original/596820-8FXC-prod.JPG",
+      "imageStatus": "ok"
+    },
+    {
+      "code": "865",
+      "supplierProductId": "449546",
+      "supplierColorName": "865 BrightConcr*30,31x60,72cm",
+      "imageUrl": "https://media.jordanshop.de/original/1242298-8FXC-prod.JPG",
+      "imageStatus": "ok"
+    },
+    {
+      "code": "855",
+      "supplierProductId": "449563",
+      "supplierColorName": "855 Golden Pine*17,81x124,46cm",
+      "imageUrl": "https://media.jordanshop.de/original/596844-8FXC-prod.JPG",
+      "imageStatus": "ok"
+    },
+    {
+      "code": "854",
+      "supplierProductId": "449589",
+      "supplierColorName": "854 Fresh Oak*17,81x124,46cm",
+      "imageUrl": "https://media.jordanshop.de/original/596846-8FXC-prod.JPG",
+      "imageStatus": "ok"
+    },
+    {
+      "code": "853",
+      "supplierProductId": "449618",
+      "supplierColorName": "853 Worn Ash*17,81x124,46cm",
+      "imageUrl": "https://media.jordanshop.de/original/596848-8FXC-prod.JPG",
+      "imageStatus": "ok"
+    },
+    {
+      "code": "849",
+      "supplierProductId": "449663",
+      "supplierColorName": "849 ScandinPine*17,81x124,46cm",
+      "imageUrl": "https://media.jordanshop.de/original/1225242-8FXC-prod.JPG",
+      "imageStatus": "ok"
+    },
+    {
+      "code": "845",
+      "supplierProductId": "449708",
+      "supplierColorName": "845 DarkConcret*30,31x60,72cm",
+      "imageUrl": "https://media.jordanshop.de/original/1213324-8FXC-prod.JPG",
+      "imageStatus": "ok"
+    },
+    {
+      "code": "840",
+      "supplierProductId": "449901",
+      "supplierColorName": "840 OldGreyOak *17,81x124,46cm",
+      "imageUrl": "https://media.jordanshop.de/original/596868-8FXC-prod.JPG",
+      "imageStatus": "ok"
+    },
+    {
+      "code": "835",
+      "supplierProductId": "449936",
+      "supplierColorName": "835 WhiteLimeOa*17,81x124,46cm",
+      "imageUrl": "https://media.jordanshop.de/original/596874-8FXC-prod.JPG",
+      "imageStatus": "ok"
+    },
+    {
+      "code": "834",
+      "supplierProductId": "449963",
+      "supplierColorName": "834 Grey Pine 17,81x124,46cm",
+      "imageUrl": "https://media.jordanshop.de/original/596876-8FXC-prod.JPG",
+      "imageStatus": "ok"
+    },
+    {
+      "code": "833",
+      "supplierProductId": "449997",
+      "supplierColorName": "833 Waxed Oak 17,81x124,46cm",
+      "imageUrl": "https://media.jordanshop.de/original/596878-8FXC-prod.JPG",
+      "imageStatus": "ok"
+    },
+    {
+      "code": "824",
+      "supplierProductId": "450035",
+      "supplierColorName": "824 WormLightOA*17,81x124,46cm",
+      "imageUrl": "https://media.jordanshop.de/original/596888-8FXC-prod.JPG",
+      "imageStatus": "ok"
+    },
+    {
+      "code": "823",
+      "supplierProductId": "450083",
+      "supplierColorName": "823 Vanilla Oak 17,81x124,46cm",
+      "imageUrl": "https://media.jordanshop.de/original/596890-8FXC-prod.JPG",
+      "imageStatus": "ok"
+    },
+    {
+      "code": "812",
+      "supplierProductId": "450161",
+      "supplierColorName": "812 Pure Oak 17,81x124,46cm",
+      "imageUrl": "https://media.jordanshop.de/original/596904-8FXC-prod.JPG",
+      "imageStatus": "ok"
+    }
+  ],
+  "scrapedAt": "2026-08-09T06:11:49.789Z",
+  "missingFields": [],
+  "warnings": [
+    "keine Paket-m2-Angabe gefunden - packagePrice wird nicht berechnet (siehe PRODUCT_RULES.md)"
+  ],
+  "blockers": [],
+  "isValid": true
+}
