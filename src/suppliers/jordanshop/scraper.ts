@@ -56,6 +56,7 @@ export class JordanshopScraper implements SupplierAdapter {
       const variants: RawProductVariant[] = [];
       let technicalDataRaw: Record<string, string> = {};
       let priceText: string | null = null;
+      const packagingValuesSeen = new Set<string>();
 
       for (const option of optionValues) {
         const pageUrl = option.value;
@@ -68,6 +69,9 @@ export class JordanshopScraper implements SupplierAdapter {
         if (Object.keys(technicalDataRaw).length === 0) {
           technicalDataRaw = this.buildTechnicalDataRaw(labelValues);
         }
+
+        const packagingComposite = this.extractPackagingComposite(labelValues);
+        if (packagingComposite) packagingValuesSeen.add(packagingComposite);
 
         if (!priceText) {
           const priceLocator = page.locator(jordanshopConfig.selectors.price);
@@ -88,6 +92,15 @@ export class JordanshopScraper implements SupplierAdapter {
           pageUrl,
           imageSrcRaw,
         });
+      }
+
+      if (packagingValuesSeen.size === 1) {
+        // size === 1 guarantees the iterator yields exactly one defined value.
+        technicalDataRaw.verpackung = packagingValuesSeen.values().next().value as string;
+      } else if (packagingValuesSeen.size > 1) {
+        console.warn(
+          `Warnung: Verpackungsangaben unterscheiden sich zwischen Varianten dieser Linie (${packagingValuesSeen.size} unterschiedliche Werte gefunden) - packagePrice wird NICHT gesetzt, manuell pruefen.`
+        );
       }
 
       return {
@@ -128,18 +141,17 @@ export class JordanshopScraper implements SupplierAdapter {
   }
 
   private buildTechnicalDataRaw(labelValues: Record<string, string>): Record<string, string> {
-    const canonical = mapLabelsToCanonicalKeys(labelValues);
+    return mapLabelsToCanonicalKeys(labelValues);
+  }
 
+  private extractPackagingComposite(labelValues: Record<string, string>): string | null {
     const qmProPaket = labelValues["Inhalt m² pro Paket"];
     const stueckProPalette = labelValues["Stück pro Palette"];
-    if (qmProPaket || stueckProPalette) {
-      const parts: string[] = [];
-      if (qmProPaket) parts.push(`${qmProPaket} / Paket`);
-      if (stueckProPalette) parts.push(`${stueckProPalette} / Palette`);
-      canonical.verpackung = parts.join(" · ");
-    }
-
-    return canonical;
+    if (!qmProPaket && !stueckProPalette) return null;
+    const parts: string[] = [];
+    if (qmProPaket) parts.push(`${qmProPaket} / Paket`);
+    if (stueckProPalette) parts.push(`${stueckProPalette} / Palette`);
+    return parts.join(" · ");
   }
 
   private extractColorCode(label: string): string {
