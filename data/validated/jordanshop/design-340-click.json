@@ -14,11 +14,11 @@
     "raumeignung": "Wohnraum, Gewerbe"
   },
   "packaging": {
-    "qmProPaket": 1.84,
-    "stueckProPalette": 64
+    "qmProPaket": null,
+    "stueckProPalette": null
   },
   "pricePerSqm": 39.95,
-  "packagePrice": 73.51,
+  "packagePrice": null,
   "variants": [
     {
       "code": "885",
@@ -175,9 +175,11 @@
       "imageStatus": "ok"
     }
   ],
-  "scrapedAt": "2026-08-09T05:19:02.227Z",
+  "scrapedAt": "2026-08-09T06:11:49.789Z",
   "missingFields": [],
-  "warnings": [],
+  "warnings": [
+    "keine Paket-m2-Angabe gefunden - packagePrice wird nicht berechnet (siehe PRODUCT_RULES.md)"
+  ],
   "blockers": [],
   "isValid": true
 }
