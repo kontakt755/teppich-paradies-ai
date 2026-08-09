@@ -85,4 +85,18 @@ describe("normalizeProductLine", () => {
     const result = normalizeProductLine(raw, "klick-vinyl");
     expect(result.technicalData.fussbodenheizung).toBe("ja");
   });
+
+  test("unrecognized fussbodenheizung values normalize to null, not guessed 'ja'", () => {
+    const raw = buildRawOdenseFixture();
+    raw.technicalDataRaw.fussbodenheizung = "Sonstiges";
+    const result = normalizeProductLine(raw, "klick-vinyl");
+    expect(result.technicalData.fussbodenheizung).toBeNull();
+  });
+
+  test("fussbodenheizung 'Nicht geeignet' normalizes to 'nein'", () => {
+    const raw = buildRawOdenseFixture();
+    raw.technicalDataRaw.fussbodenheizung = "Nicht geeignet";
+    const result = normalizeProductLine(raw, "klick-vinyl");
+    expect(result.technicalData.fussbodenheizung).toBe("nein");
+  });
 });

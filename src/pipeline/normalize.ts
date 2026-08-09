@@ -16,8 +16,27 @@ function parseMm(text: string | undefined): number | null {
 function parseYesNo(text: string | undefined): "ja" | "nein" | null {
   if (!text) return null;
   const lower = text.trim().toLowerCase();
-  if (lower.startsWith("nein")) return "nein";
-  return "ja"; // Any other non-empty value (e.g., "Warmwasser", "Ja", "Ja, Warmwasser") is treated as "ja"
+  // Explicit denylist for known negative values
+  if (
+    lower.startsWith("nein") ||
+    lower.startsWith("nicht") ||
+    lower === "keine" ||
+    lower === "-" ||
+    lower === "k.a."
+  ) {
+    return "nein";
+  }
+  // Explicit allowlist for known affirmative values
+  if (
+    lower.startsWith("ja") ||
+    lower.includes("warmwasser") ||
+    lower.includes("elektro") ||
+    lower.includes("geeignet")
+  ) {
+    return "ja";
+  }
+  // Unrecognized values return null, not a guess
+  return null;
 }
 
 function parsePackaging(text: string | undefined): {
