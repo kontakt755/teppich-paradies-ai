@@ -5,7 +5,7 @@ import { JordanshopScraper } from "../suppliers/jordanshop/scraper.js";
 import { researchProductLine } from "./research.js";
 import { normalizeProductLine } from "./normalize.js";
 import { validateProductLine } from "../rules/validate.js";
-import { ValidatedProductLineSchema, type ProductType } from "../schema/product-line.js";
+import { ValidatedProductLineSchema, ProductTypeSchema } from "../schema/product-line.js";
 
 async function main() {
   const { values } = parseArgs({
@@ -26,6 +26,16 @@ async function main() {
     return;
   }
 
+  const productTypeResult = ProductTypeSchema.safeParse(values["product-type"]);
+  if (!productTypeResult.success) {
+    console.error(
+      `Ungueltiger --product-type "${values["product-type"]}". ` +
+        `Erlaubt: teppichboden, vinyl-rolle, klick-vinyl, klebevinyl`
+    );
+    process.exitCode = 1;
+    return;
+  }
+
   const scraper = new JordanshopScraper();
   const raw = await researchProductLine(scraper, values.url, {
     lineId: values["line-id"],
@@ -35,7 +45,7 @@ async function main() {
   mkdirSync("data/raw/jordanshop", { recursive: true });
   writeFileSync(`data/raw/jordanshop/${raw.lineId}.json`, JSON.stringify(raw, null, 2));
 
-  const core = normalizeProductLine(raw, values["product-type"] as ProductType);
+  const core = normalizeProductLine(raw, productTypeResult.data);
   const validation = validateProductLine(core);
 
   if (core.variants.length === 0) {
