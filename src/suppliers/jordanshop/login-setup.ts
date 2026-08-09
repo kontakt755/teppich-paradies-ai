@@ -24,4 +24,7 @@ async function main() {
   await browser.close();
 }
 
-main();
+main().catch((error) => {
+  console.error(error instanceof Error ? error.message : error);
+  process.exitCode = 1;
+});
