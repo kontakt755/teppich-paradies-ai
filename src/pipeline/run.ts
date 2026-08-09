@@ -37,6 +37,15 @@ async function main() {
 
   const core = normalizeProductLine(raw, values["product-type"] as ProductType);
   const validation = validateProductLine(core);
+
+  if (core.variants.length === 0) {
+    console.error(`Abbruch: keine Varianten gefunden fuer Linie "${raw.lineId}".`);
+    console.error("Blocker:", validation.blockers);
+    console.error(`Rohdaten wurden trotzdem gespeichert: data/raw/jordanshop/${raw.lineId}.json`);
+    process.exitCode = 1;
+    return;
+  }
+
   const validated = ValidatedProductLineSchema.parse({ ...core, ...validation });
 
   mkdirSync("data/validated/jordanshop", { recursive: true });
